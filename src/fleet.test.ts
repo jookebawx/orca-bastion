@@ -1,8 +1,15 @@
 import { assert, test } from 'orca/testing'
 import { readFileSync } from 'node:fs'
+import { cliNames } from './cli'
 import { commandCount, goToTarget, needsYouCount, needsYouLeads, needsYouText, parseFleet, remember, splitLeads, waitingCount, withCommands } from './fleet'
 import { MAX_BLOCKS, defaultPrefs, parsePrefs, trimHistory } from './prefs'
 import type { Fleet, Lead, Member } from './protocol'
+
+test('the bundled CLI is looked up under its per-platform name', () => {
+  assert.deepEqual(cliNames('win32'), ['orca.exe'])
+  assert.deepEqual(cliNames('darwin'), ['orca'])
+  assert.deepEqual(cliNames('linux'), ['orca-ide', 'orca'])
+})
 
 const real = JSON.parse(readFileSync(new URL('./fixtures/ps.json', import.meta.url), 'utf8'))
 

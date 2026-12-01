@@ -3,8 +3,11 @@
 The panel UI is copied unchanged from https://github.com/PVLPM/opencode-bastion
 at commit `a0f4b70790ad0774c2445f249eeaa6c1464a48d9` (also in `UPSTREAM-COMMIT`), MIT licensed (see `LICENSE`).
 
-Copied files, byte-identical except those under Local modifications: `src/ui/**`, `src/model/types.ts`,
-`src/model/format.ts`, `preview/ui.tsx`, `preview/tokens.css`, `preview/fixtures.ts`.
+Copied files, byte-identical except those under Local modifications: `src/ui/**` (except `pill.ts`), `src/model/types.ts`,
+`src/model/format.ts`, `preview/ui.tsx`.
+
+Not copied, because nothing here uses them: the rest of upstream, including `src/ui/pill.ts`, `preview/tokens.css`
+(this plugin's own `app/tokens.css` started as a copy of it) and `preview/fixtures.ts`.
 
 The provider logos under `src/ui/logos/` have their own terms: see `src/ui/logos/NOTICE.md`.
 

@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Orca loads the committed dist/ as it is: a source change without a rebuild would ship a stale panel.
+      - name: dist/ matches the source
+        run: git diff --exit-code -- dist || (echo "::error::dist/ is stale. Run 'npm run build' and commit the result." && exit 1)

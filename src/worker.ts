@@ -1,13 +1,18 @@
 import { execFile } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import type { OrcaWorkerApi } from 'orca/worker'
+import { cliNames } from './cli'
 import { goToTarget, needsYouCount, needsYouText, parseFleet } from './fleet'
 import type { Fleet } from './protocol'
 import './protocol'
 
 // `orca` is not on PATH in the worker; the CLI ships next to the Electron resources.
-const cliPath = () =>
-  join((process as unknown as { resourcesPath: string }).resourcesPath, 'bin', process.platform === 'win32' ? 'orca.exe' : 'orca')
+const cliPath = () => {
+  const bin = join((process as unknown as { resourcesPath: string }).resourcesPath, 'bin')
+  const paths = cliNames(process.platform).map((name) => join(bin, name))
+  return paths.find((p) => existsSync(p)) ?? paths[0]
+}
 
 const run = (args: string[]) => {
   const cli = cliPath()
