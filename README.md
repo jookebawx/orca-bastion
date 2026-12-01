@@ -30,7 +30,8 @@ The panel ships prebuilt in `dist/` (Orca has no build step and panels have no n
 ```sh
 npm install
 npm run build      # vite -> dist/
-npm run typecheck  # the panel
+orca plugin types .  # writes Orca's typings to .orca/types, which the type-check needs
+npm run typecheck    # the panel
 orca plugin test .
 orca plugin check .
 ```
