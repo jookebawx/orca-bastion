@@ -1,0 +1,70 @@
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--v2-background-bg-base);
+  color: var(--v2-text-text-base);
+  font-family: var(--v2-font-family-sans);
+  overflow: hidden;
+}
+#root { display: flex; flex-direction: column; min-height: 0; }
+#root > .bn-panel { flex: 1 1 auto; min-height: 0; }
+
+.fs-leads {
+  flex: none; padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--v2-border-border-muted);
+  background: var(--v2-background-bg-base);
+  font-size: 12px;
+}
+.fs-leads__head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 22px; }
+.fs-leads__count { font-size: 11px; color: var(--v2-text-text-faint); white-space: nowrap; }
+.fs-chip, .fs-fold {
+  font: inherit; font-size: 11px; line-height: 16px; padding: 1px 6px;
+  color: var(--v2-text-text-muted); background: none; cursor: pointer;
+  border: 1px solid var(--v2-border-border-base); border-radius: 5px; white-space: nowrap;
+}
+.fs-chip--end { margin-inline-start: auto; }
+.fs-chip[aria-pressed="true"] { color: var(--v2-text-text-base); background: var(--v2-background-bg-layer-02); }
+.fs-fold { display: block; width: 100%; text-align: left; border-color: transparent; padding: 3px 8px; color: var(--v2-text-text-faint); }
+.fs-fold[aria-expanded="true"] { color: var(--v2-text-text-muted); }
+.fs-chip:hover, .fs-fold:hover { border-color: var(--v2-border-border-strong); color: var(--v2-text-text-base); }
+.fs-chip:focus-visible, .fs-fold:focus-visible, .fs-lead:focus-visible { outline: 2px solid var(--v2-border-border-focus); outline-offset: 1px; }
+
+/* About three rows, then it scrolls, so the cards below keep their room. */
+.fs-leads__list { list-style: none; margin: 4px 0 0; padding: 0; max-height: 84px; overflow-y: auto; }
+.fs-lead {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px;
+  font: inherit; color: var(--v2-text-text-muted); text-align: left; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: 6px;
+}
+.fs-lead:hover { background: var(--v2-overlay-simple-overlay-hover); }
+.fs-lead[aria-pressed="true"] { color: var(--v2-text-text-base); background: var(--v2-background-bg-layer-01); border-color: var(--v2-border-border-base); }
+.fs-lead__dot { flex: none; width: 7px; height: 7px; border-radius: 9999px; background: var(--v2-icon-icon-accent); }
+.fs-lead[data-status="needs-you"] .fs-lead__dot { background: var(--v2-state-fg-warning); }
+.fs-lead[data-status="failed"] .fs-lead__dot { background: var(--v2-state-fg-danger); }
+.fs-lead[data-status="done"] .fs-lead__dot { background: var(--v2-state-fg-success); opacity: 0.6; }
+.fs-lead[data-status="stopped"] .fs-lead__dot, .fs-lead[data-status="unknown"] .fs-lead__dot { background: var(--v2-icon-icon-faint); }
+.fs-lead__title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-lead__ws { flex: 0 1 40%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--v2-text-text-faint); }
+.fs-lead__need {
+  flex: none; min-width: 16px; padding: 0 5px; font-size: 11px; line-height: 16px; text-align: center; font-weight: 600;
+  color: var(--v2-state-fg-warning);
+  background: color-mix(in srgb, var(--v2-state-fg-warning) 16%, transparent); border-radius: 8px;
+}
+
+.fs-tip {
+  position: fixed; inset: 0 auto auto 0; z-index: 100; max-width: min(280px, calc(100vw - 12px)); padding: 4px 8px;
+  font-size: 11px; line-height: 15px; pointer-events: none; overflow-wrap: anywhere;
+  color: var(--v2-text-text-base); background: var(--v2-background-bg-layer-02);
+  border: 1px solid var(--v2-border-border-strong); border-radius: 6px; box-shadow: var(--v2-elevation-raised);
+}
+.fs-tip[hidden] { display: none; }
+
+.fs-error {
+  margin: 0; padding: 6px 10px; font-size: 12px;
+  color: var(--v2-state-fg-danger);
+  border-bottom: 1px solid var(--v2-border-border-muted);
+}
+.fs-empty {
+  flex: 1; display: grid; place-content: center; gap: 4px; padding: 24px; text-align: center;
+  color: var(--v2-text-text-muted); font-size: 13px;
+}
+.fs-empty small { color: var(--v2-text-text-faint); font-size: 12px; }

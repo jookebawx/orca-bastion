@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": false,
+    "types": ["orca", "orca-host", "orca-frame"],
+    "typeRoots": ["../.orca/types"]
+  },
+  "include": ["./*.ts", "./*.tsx", "../src/adapter.ts", "../src/protocol.ts", "../src/fleet.ts", "../vendor/bastion/src/ui", "../vendor/bastion/preview/ui.tsx"]
+}

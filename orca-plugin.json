@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 2,
+  "id": "bastion",
+  "name": "Bastion for Orca",
+  "version": "0.1.0",
+  "description": "Unofficial port of opencode-bastion: the lead agent of your workspace with its subagents, their status, current activity and a lanes timeline.",
+  "license": "MIT",
+  "repository": "https://github.com/jookebawx/orca-bastion",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "agent-fleet",
+        "title": "Agent Fleet",
+        "icon": "agent",
+        "entry": "dist/index.html"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "commands": [
+      {
+        "id": "agent-fleet.go-to-waiting",
+        "title": "Agent Fleet: Go to the agent that needs you"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "needs-you",
+        "icon": "agent",
+        "tone": "warning",
+        "tooltip": "Agents waiting for you. Click to go to the one waiting longest.",
+        "command": "agent-fleet.go-to-waiting"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}
